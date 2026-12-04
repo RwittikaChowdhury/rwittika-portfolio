@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rwittika Chowdhury - Software Developer, AI and QA Enthusiast. Explore my projects and professional work.">
+
+    <title>Rwittika Chowdhury | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Ambient Background Layers -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="mouse-spotlight" id="mouse-spotlight" aria-hidden="true"></div>
+
+    <div class="background-glow glow-one" aria-hidden="true"></div>
+    <div class="background-glow glow-two" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+
+            <a href="#home" class="logo rw-ribbon-logo" aria-label="Rwittika Chowdhury Home">
+    <svg class="rw-ribbon-svg" width="54" height="40" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="rwRibbonGradHeader" x1="10" y1="10" x2="110" y2="74" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f5f3ff" />
+                <stop offset="45%" stop-color="#c4b5fd" />
+                <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+            <filter id="rwEmbossedHeader" x="-15%" y="-15%" width="135%" height="135%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#05050a" flood-opacity="0.75" />
+                <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#a78bfa" flood-opacity="0.22" />
+            </filter>
+        </defs>
+
+        <g class="rw-emboss-group" filter="url(#rwEmbossedHeader)">
+            <!-- Sweeping top arch & stem of 'R' -->
+            <path class="rw-path r-arch"
+                  d="M16 34 C16 14, 44 8, 56 22 C44 16, 26 20, 26 36 L26 68 C26 73, 21 76, 15 76 C22 72, 22 66, 22 58 L22 36"
+                  stroke="url(#rwRibbonGradHeader)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Inner split ribbon loop of 'R' -->
+            <path class="rw-path r-loop"
+                  d="M32 42 C32 27, 45 22, 48 22 C41 29, 39 38, 39 46 L39 68"
+                  stroke="url(#rwRibbonGradHeader)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Sweeping leg & lower flourish of 'R' -->
+            <path class="rw-path r-leg"
+                  d="M14 54 C24 44, 42 44, 56 34 C48 44, 46 47, 56 54 C65 61, 73 68, 82 72 C67 70, 56 60, 46 50"
+                  stroke="url(#rwRibbonGradHeader)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Flowing 'W' ribbons intertwined with 'R' -->
+            <path class="rw-path w-outer"
+                  d="M54 36 C60 16, 82 10, 96 20 C84 16, 68 22, 62 42 L68 64 L75 40 L82 64 L91 26 C95 16, 108 16, 111 26 C113 33, 106 37, 101 34"
+                  stroke="url(#rwRibbonGradHeader)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Inner 'W' valley ribbon -->
+            <path class="rw-path w-inner"
+                  d="M66 44 L73 68 L80 46"
+                  stroke="#f5f3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Lower sweeping 'W' / base ribbon -->
+            <path class="rw-path w-base"
+                  d="M61 52 C68 66, 82 74, 98 72 C107 71, 112 64, 108 58 C105 54, 99 56, 98 61"
+                  stroke="url(#rwRibbonGradHeader)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- Signature accent dot (inspired by the red dot on the right curve) -->
+        <circle class="rw-accent-dot" cx="104" cy="63" r="3.5" fill="#f43f5e" />
+    </svg>
+</a>
+
+            <button class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="nav-button magnetic">Let's Talk <span>↗</span></a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero container">
+
+            <div class="hero-content">
+
+                <div class="availability reveal-item" style="--delay: 0.05s;">
+                    <span class="status-dot"></span>
+                    OPEN TO OPPORTUNITIES
+                </div>
+
+                <p class="intro-tag reveal-item" style="--delay: 0.15s;">
+                    HELLO, I'M RWITTIKA <span class="wave-emoji">👋</span>
+                </p>
+
+                <h1 class="reveal-item" style="--delay: 0.25s;">
+                    Turning Ideas Into
+                    <span class="gradient-text">Digital Experiences.</span>
+                </h1>
+
+                <h2 class="role-line reveal-item" style="--delay: 0.35s;">
+                    I'm a <span class="role-badge"><span id="typing-text">Software Developer</span><span class="cursor">|</span></span>
+                </h2>
+
+                <p class="hero-description reveal-item" style="--delay: 0.45s;">
+                    Software Developer | AI & QA Enthusiast.
+                    I enjoy building useful digital solutions,
+                    exploring artificial intelligence and creating
+                    reliable software experiences.
+                </p>
+
+                <div class="hero-buttons reveal-item" style="--delay: 0.55s;">
+                    <a href="#projects" class="primary-btn magnetic">
+                        Explore My Work <span>↗</span>
+                    </a>
+
+                    <a href="#contact" class="secondary-btn magnetic">
+                        Let's Connect
+                    </a>
+                </div>
+
+                <div class="social-links reveal-item" style="--delay: 0.65s;">
+
+                    <a href="https://github.com/RwittikaChowdhury"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-pill">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        GitHub <span class="arrow">↗</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/rwittika-chowdhury-473723240/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-pill">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                        LinkedIn <span class="arrow">↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Profile Image -->
+            <div class="hero-visual reveal-visual">
+                <div class="hero-image-wrapper" id="profile-tilt">
+
+                    <div class="image-aura"></div>
+                    <div class="image-orbit orbit-one">
+                        <span class="orbit-node"></span>
+                    </div>
+                    <div class="image-orbit orbit-two">
+                        <span class="orbit-node"></span>
+                    </div>
+
+                    <div class="hero-image">
+                        <img
+                            src="assets/images/profile.jpg"
+                            alt="Professional portrait of Rwittika Chowdhury"
+                        >
+                        <div class="image-glare"></div>
+                    </div>
+
+                    <div class="floating-card card-top">
+                        <span class="card-icon purple-glow">✦</span>
+                        <div>
+                            <strong>AI & Technology</strong>
+                            <small>Smart Solutions</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card card-bottom">
+                        <span class="card-icon blue-glow">✓</span>
+                        <div>
+                            <strong>Quality Matters</strong>
+                            <small>Precision & QA</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Bottom Highlights -->
+        <section class="highlights container">
+
+            <div class="highlight-item" style="--stagger: 0.1s;">
+                <div class="highlight-top">
+                    <h3>01</h3>
+                    <span class="highlight-dot"></span>
+                </div>
+                <p>Software Development</p>
+            </div>
+
+            <div class="highlight-item" style="--stagger: 0.2s;">
+                <div class="highlight-top">
+                    <h3>02</h3>
+                    <span class="highlight-dot"></span>
+                </div>
+                <p>Artificial Intelligence</p>
+            </div>
+
+            <div class="highlight-item" style="--stagger: 0.3s;">
+                <div class="highlight-top">
+                    <h3>03</h3>
+                    <span class="highlight-dot"></span>
+                </div>
+                <p>Quality Assurance</p>
+            </div>
+
+            <div class="highlight-item" style="--stagger: 0.4s;">
+                <div class="highlight-top">
+                    <h3>04</h3>
+                    <span class="highlight-dot"></span>
+                </div>
+                <p>Web Development</p>
+            </div>
+
+        </section>
+
+        <!-- Future Sections -->
+        <section id="about" class="placeholder-section container"></section>
+        <section id="skills" class="placeholder-section container"></section>
+        <section id="projects" class="placeholder-section container"></section>
+        <section id="contact" class="placeholder-section container"></section>
+
+    </main>
+
+
+
+</body>
+</html>
+
+        <!-- Future Sections -->
+        
+<!-- About Section -->
+<section id="about" class="about-section section-padding">
+
+    <!-- Subtle Neural Network Canvas -->
+    <canvas id="neural-canvas" class="neural-bg" aria-hidden="true"></canvas>
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-tag">
+                <span class="tag-pulse"></span> GET TO KNOW ME
+            </span>
+            <h2>A Little About <span class="gradient-text-inline">Me.</span></h2>
+            <p>Discover my background, interests and professional journey.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <!-- About Description -->
+            <div class="about-content reveal">
+
+                <div class="ai-status-pill">
+                    <span class="synapse-icon">◈</span>
+                    <span>NEURAL &amp; QA MINDSET</span>
+                </div>
+
+                <h3>I'm Rwittika Chowdhury.</h3>
+
+                <p>
+                    I'm a Software Developer and AI &amp; QA Enthusiast
+                    with a Master of Computer Applications (MCA)
+                    background.
+                </p>
+
+                <p>
+                    I'm interested in building meaningful digital
+                    solutions, exploring artificial intelligence,
+                    developing websites and improving software quality.
+                </p>
+
+                <p>
+                    Alongside development, I work with WordPress,
+                    website content optimization, SEO and website
+                    improvements. I enjoy combining technical skills
+                    with creativity to deliver practical results.
+                </p>
+
+                <p>
+                    I'm continuously learning, experimenting with
+                    new technologies and building projects that
+                    help me grow as a developer.
+                </p>
+
+                <div class="about-buttons">
+
+                    <a href="#projects" class="primary-btn magnetic">
+                        View My Projects <span>↗</span>
+                    </a>
+
+                    <a href="assets/resume/resume.pdf"
+                       class="secondary-btn magnetic"
+                       target="_blank">
+                        View Resume ↓
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- About Information Cards -->
+            <div class="about-cards">
+
+                <div class="info-card reveal-stagger" style="--card-delay: 0.1s;">
+                    <div class="card-spotlight"></div>
+                    <div class="info-icon">
+                        <span>🎓</span>
+                    </div>
+                    <div class="info-body">
+                        <h4>Education</h4>
+                        <p>Master of Computer Applications</p>
+                        <span>MCA | 2022–2024</span>
+                    </div>
+                    <div class="node-connector" aria-hidden="true"></div>
+                </div>
+
+                <div class="info-card reveal-stagger" style="--card-delay: 0.2s;">
+                    <div class="card-spotlight"></div>
+                    <div class="info-icon">
+                        <span>💻</span>
+                    </div>
+                    <div class="info-body">
+                        <h4>Development</h4>
+                        <p>Software &amp; Web Development</p>
+                        <span>Building practical projects</span>
+                    </div>
+                    <div class="node-connector" aria-hidden="true"></div>
+                </div>
+
+                <div class="info-card reveal-stagger" style="--card-delay: 0.3s;">
+                    <div class="card-spotlight"></div>
+                    <div class="info-icon">
+                        <span>🤖</span>
+                    </div>
+                    <div class="info-body">
+                        <h4>Artificial Intelligence</h4>
+                        <p>AI Evaluation &amp; Responsible AI</p>
+                        <span>Bias analysis and quality checks</span>
+                    </div>
+                    <div class="node-connector" aria-hidden="true"></div>
+                </div>
+
+                <div class="info-card reveal-stagger" style="--card-delay: 0.4s;">
+                    <div class="card-spotlight"></div>
+                    <div class="info-icon">
+                        <span>🔍</span>
+                    </div>
+                    <div class="info-body">
+                        <h4>Quality Assurance</h4>
+                        <p>Manual &amp; Automated Testing</p>
+                        <span>Testing and improving web applications</span>
+                    </div>
+                    <div class="node-connector" aria-hidden="true"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Professional Experience -->
+<section id="experience" class="experience-section section-padding">
+
+    <!-- Decorative Neural Mesh SVG -->
+    <svg class="neural-mesh-svg" viewBox="0 0 600 400" fill="none" aria-hidden="true">
+        <g stroke="url(#meshGrad)" stroke-width="1" opacity="0.22">
+            <line x1="80" y1="80" x2="260" y2="140" />
+            <line x1="80" y1="200" x2="260" y2="140" />
+            <line x1="80" y1="320" x2="260" y2="260" />
+            <line x1="80" y1="200" x2="260" y2="260" />
+            <line x1="260" y1="140" x2="460" y2="110" />
+            <line x1="260" y1="140" x2="460" y2="210" />
+            <line x1="260" y1="260" x2="460" y2="210" />
+            <line x1="260" y1="260" x2="460" y2="310" />
+        </g>
+        <g fill="#a78bfa" opacity="0.45">
+            <circle class="mesh-node" cx="80" cy="80" r="4" />
+            <circle class="mesh-node" cx="80" cy="200" r="4" />
+            <circle class="mesh-node" cx="80" cy="320" r="4" />
+            <circle class="mesh-node" cx="260" cy="140" r="5" />
+            <circle class="mesh-node" cx="260" cy="260" r="5" />
+            <circle class="mesh-node" cx="460" cy="110" r="4" />
+            <circle class="mesh-node" cx="460" cy="210" r="5" />
+            <circle class="mesh-node" cx="460" cy="310" r="4" />
+        </g>
+        <defs>
+            <linearGradient id="meshGrad" x1="80" y1="80" x2="460" y2="310" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a78bfa" />
+                <stop offset="1" stop-color="#60a5fa" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-tag">
+                <span class="tag-pulse"></span> MY JOURNEY
+            </span>
+            <h2>Professional <span class="gradient-text-inline">Experience.</span></h2>
+            <p>Some of the areas where I've developed practical skills.</p>
+        </div>
+
+        <div class="timeline" id="experience-timeline">
+
+            <!-- Animated Scroll Progress Line & Data Packet -->
+            <div class="timeline-track">
+                <div class="timeline-progress" id="timeline-progress"></div>
+            </div>
+
+            <div class="timeline-item reveal-stagger" style="--card-delay: 0.1s;">
+
+                <div class="timeline-dot">
+                    <span class="dot-ring"></span>
+                </div>
+
+                <div class="timeline-card">
+                    <div class="card-spotlight"></div>
+
+                    <div class="timeline-header">
+                        <span class="timeline-label">PRACTICAL WORK</span>
+                        <span class="node-id">NODE // 01</span>
+                    </div>
+
+                    <h3>WordPress &amp; Website SEO</h3>
+
+                    <p class="timeline-subtitle">
+                        Website Management &amp; Optimization
+                    </p>
+
+                    <p>
+                        Working on WordPress websites, improving
+                        page layouts, optimizing blog content,
+                        implementing internal links and addressing
+                        website usability and SEO issues.
+                    </p>
+
+                    <div class="tag-list">
+                        <span>WordPress</span>
+                        <span>SEO</span>
+                        <span>HTML</span>
+                        <span>Website Optimization</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item reveal-stagger" style="--card-delay: 0.22s;">
+
+                <div class="timeline-dot">
+                    <span class="dot-ring"></span>
+                </div>
+
+                <div class="timeline-card">
+                    <div class="card-spotlight"></div>
+
+                    <div class="timeline-header">
+                        <span class="timeline-label">PROJECT EXPERIENCE</span>
+                        <span class="node-id">NODE // 02</span>
+                    </div>
+
+                    <h3>AI &amp; Quality Assurance Projects</h3>
+
+                    <p class="timeline-subtitle">
+                        Software Testing &amp; AI Evaluation
+                    </p>
+
+                    <p>
+                        Developing AI-related projects, evaluating
+                        AI-generated outputs, exploring bias detection
+                        and working with manual and automated
+                        software testing.
+                    </p>
+
+                    <div class="tag-list">
+                        <span>TypeScript</span>
+                        <span>Python</span>
+                        <span>Fairlearn</span>
+                        <span>QA Testing</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="timeline-item reveal-stagger" style="--card-delay: 0.34s;">
+
+                <div class="timeline-dot">
+                    <span class="dot-ring"></span>
+                </div>
+
+                <div class="timeline-card">
+                    <div class="card-spotlight"></div>
+
+                    <div class="timeline-header">
+                        <span class="timeline-label">EDUCATION</span>
+                        <span class="node-id">NODE // 03</span>
+                    </div>
+
+                    <h3>Master of Computer Applications</h3>
+
+                    <p class="timeline-subtitle">
+                        MCA | 2022–2024
+                    </p>
+
+                    <p>
+                        Developed an academic foundation in
+                        computer applications, programming,
+                        software engineering and computer science.
+                    </p>
+
+                    <div class="tag-list">
+                        <span>Computer Science</span>
+                        <span>Programming</span>
+                        <span>Software Engineering</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- SKILLS SECTION -->
+
+<section id="skills" class="skills-section section-padding">
+
+    <!-- Subtle Robotics & Design Blueprint Grid -->
+    <div class="blueprint-grid" aria-hidden="true"></div>
+
+    <!-- Animated Robotic Arm & Design Schematic SVG -->
+    <svg class="robotics-blueprint-svg" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+        <!-- Design Calibration Rings -->
+        <circle class="cad-ring-outer" cx="240" cy="210" r="145" stroke="rgba(167,139,250,0.16)" stroke-width="1" stroke-dasharray="6 8" />
+        <circle class="cad-ring-inner" cx="240" cy="210" r="95" stroke="rgba(96,165,250,0.18)" stroke-width="1" />
+        <line x1="75" y1="210" x2="405" y2="210" stroke="rgba(167,139,250,0.1)" stroke-width="1" />
+        <line x1="240" y1="45" x2="240" y2="375" stroke="rgba(167,139,250,0.1)" stroke-width="1" />
+
+        <!-- Robotic Base -->
+        <rect x="195" y="325" width="90" height="22" rx="6" fill="rgba(29,28,44,0.9)" stroke="rgba(167,139,250,0.45)" stroke-width="1.5" />
+        <circle cx="240" cy="316" r="12" fill="rgba(167,139,250,0.2)" stroke="#a78bfa" stroke-width="1.5" />
+
+        <!-- Articulated Robotic Arm Group -->
+        <g class="robot-arm-upper">
+            <line x1="240" y1="316" x2="175" y2="205" stroke="url(#armGrad)" stroke-width="8" stroke-linecap="round" />
+            <circle cx="175" cy="205" r="10" fill="#151522" stroke="#60a5fa" stroke-width="2" />
+            <circle cx="175" cy="205" r="3.5" fill="#60a5fa" />
+
+            <!-- Forearm & Gripper Head -->
+            <g class="robot-arm-forearm">
+                <line x1="175" y1="205" x2="285" y2="145" stroke="url(#armGrad)" stroke-width="6" stroke-linecap="round" />
+                <!-- Sensor Eye -->
+                <circle cx="285" cy="145" r="13" fill="rgba(21,21,34,0.95)" stroke="#a78bfa" stroke-width="1.5" />
+                <circle class="bot-eye" cx="288" cy="145" r="5" fill="#4ade80" />
+                <!-- Precision Gripper Prongs -->
+                <path class="gripper-top" d="M298 138 L318 128 L325 136" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="gripper-bottom" d="M298 152 L318 162 L325 154" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+        </g>
+
+        <defs>
+            <linearGradient id="armGrad" x1="175" y1="316" x2="285" y2="145" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a78bfa" />
+                <stop offset="1" stop-color="#60a5fa" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-tag">
+                <span class="tag-pulse"></span> MY EXPERTISE
+            </span>
+            <h2>Technical <span class="gradient-text-inline">Skills &amp; Tools.</span></h2>
+            <p>
+                A collection of technologies and tools I use
+                across development, AI, testing and website management.
+            </p>
+        </div>
+
+        <!-- Robotics & Design Micro-Strip -->
+        <div class="discipline-strip reveal">
+            <div class="discipline-chip">
+                <span class="chip-icon">🦾</span>
+                <span>Robotics &amp; Automation Logic</span>
+                <span class="chip-tag">SYS.ACTIVE</span>
+            </div>
+            <div class="discipline-chip">
+                <span class="chip-icon">📐</span>
+                <span>UI &amp; Interaction Design</span>
+                <span class="chip-tag">GRID.24</span>
+            </div>
+            <div class="discipline-chip">
+                <span class="chip-icon">🧪</span>
+                <span>Quality &amp; AI Verification</span>
+                <span class="chip-tag">QA.VERIFIED</span>
+            </div>
+        </div>
+
+        <div class="skills-grid">
+
+            <!-- Programming -->
+            <div class="skill-card reveal-stagger" style="--skill-delay: 0.05s;">
+                <div class="card-spotlight"></div>
+                <div class="skill-card-header">
+                    <div class="skill-icon purple">{"</>"}</div>
+                    <div>
+                        <h3>Programming</h3>
+                        <p>Languages &amp; coding</p>
+                    </div>
+                    <span class="module-code">MOD-01</span>
+                </div>
+
+                <div class="skill-tags">
+                    <span>Java</span>
+                    <span>Python</span>
+                    <span>JavaScript</span>
+                    <span>TypeScript</span>
+                </div>
+            </div>
+
+            <!-- Web Development -->
+            <div class="skill-card reveal-stagger" style="--skill-delay: 0.12s;">
+                <div class="card-spotlight"></div>
+                <div class="skill-card-header">
+                    <div class="skill-icon blue">🌐</div>
+                    <div>
+                        <h3>Web Development</h3>
+                        <p>Frontend &amp; websites</p>
+                    </div>
+                    <span class="module-code">MOD-02</span>
+                </div>
+
+                <div class="skill-tags">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>WordPress</span>
+                </div>
+            </div>
+
+            <!-- AI -->
+            <div class="skill-card reveal-stagger" style="--skill-delay: 0.19s;">
+                <div class="card-spotlight"></div>
+                <div class="skill-card-header">
+                    <div class="skill-icon pink">✦</div>
+                    <div>
+                        <h3>AI &amp; Responsible AI</h3>
+                        <p>AI evaluation &amp; fairness</p>
+                    </div>
+                    <span class="module-code">MOD-03</span>
+                </div>
+
+                <div class="skill-tags">
+                    <span>Fairlearn</span>
+                    <span>AI Evaluation</span>
+                    <span>Bias Analysis</span>
+                    <span>Python</span>
+                </div>
+            </div>
+
+            <!-- QA -->
+            <div class="skill-card reveal-stagger" style="--skill-delay: 0.26s;">
+                <div class="card-spotlight"></div>
+                <div class="skill-card-header">
+                    <div class="skill-icon green">✓</div>
+                    <div>
+                        <h3>Quality Assurance</h3>
+                        <p>Software quality &amp; testing</p>
+                    </div>
+                    <span class="module-code">MOD-04</span>
+                </div>
+
+                <div class="skill-tags">
+                    <span>Manual Testing</span>
+                    <span>Automated Testing</span>
+                    <span>Test Cases</span>
+                    <span>Bug Reporting</span>
+                </div>
+            </div>
+
+            <!-- Website Management -->
+            <div class="skill-card reveal-stagger" style="--skill-delay: 0.33s;">
+                <div class="card-spotlight"></div>
+                <div class="skill-card-header">
+                    <div class="skill-icon orange">⌘</div>
+                    <div>
+                        <h3>Website Management</h3>
+                        <p>CMS &amp; optimization</p>
+                    </div>
+                    <span class="module-code">MOD-05</span>
+                </div>
+
+                <div class="skill-tags">
+                    <span>WordPress</span>
+                    <span>On-Page SEO</span>
+                    <span>Internal Linking</span>
+                    <span>Content Optimization</span>
+                </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="skill-card reveal-stagger" style="--skill-delay: 0.4s;">
+                <div class="card-spotlight"></div>
+                <div class="skill-card-header">
+                    <div class="skill-icon yellow">⚙</div>
+                    <div>
+                        <h3>Developer Tools</h3>
+                        <p>Development workflow</p>
+                    </div>
+                    <span class="module-code">MOD-06</span>
+                </div>
+
+                <div class="skill-tags">
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>VS Code</span>
+                    <span>Jupyter Notebook</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Learning Section -->
+        <div class="learning-box reveal">
+            <div class="learning-glow" aria-hidden="true"></div>
+
+            <div class="learning-content">
+                <span class="section-tag">
+                    <span class="tag-pulse"></span> ALWAYS LEARNING
+                </span>
+                <h3>Growing with Technology.</h3>
+                <p>
+                    Continuously exploring new tools, improving my
+                    programming skills and learning better ways
+                    to build reliable digital solutions.
+                </p>
+            </div>
+
+            <div class="learning-rig" aria-hidden="true">
+                <div class="rig-ring"></div>
+                <div class="learning-symbol">✧</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+        <!-- PROJECTS SECTION -->
+
+<section id="projects" class="projects-section section-padding">
+
+    <!-- Decorative Project Design & UI Architecture SVG -->
+    <svg class="project-design-svg" viewBox="0 0 460 360" fill="none" aria-hidden="true">
+        <!-- Design Artboard Frame -->
+        <rect x="70" y="45" width="270" height="190" rx="12" stroke="rgba(167,139,250,0.22)" stroke-width="1.2" stroke-dasharray="5 5" />
+        <line x1="70" y1="78" x2="340" y2="78" stroke="rgba(167,139,250,0.16)" stroke-width="1" />
+        <circle cx="86" cy="61" r="3" fill="rgba(167,139,250,0.4)" />
+        <circle cx="98" cy="61" r="3" fill="rgba(96,165,250,0.4)" />
+        <circle cx="110" cy="61" r="3" fill="rgba(192,132,252,0.4)" />
+
+        <!-- Floating UI Wireframe Blocks -->
+        <rect class="wire-block-a" x="92" y="98" width="110" height="65" rx="8" fill="rgba(167,139,250,0.05)" stroke="rgba(167,139,250,0.3)" stroke-width="1" />
+        <rect class="wire-block-b" x="218" y="98" width="98" height="114" rx="8" fill="rgba(96,165,250,0.05)" stroke="rgba(96,165,250,0.28)" stroke-width="1" />
+        <rect class="wire-block-c" x="92" y="176" width="110" height="36" rx="6" fill="rgba(167,139,250,0.04)" stroke="rgba(167,139,250,0.22)" stroke-width="1" />
+
+        <!-- Vector Bezier Curve & Anchor Handles -->
+        <path class="bezier-path" d="M40 275 C 140 190, 260 320, 395 215" stroke="url(#designGrad)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <line x1="140" y1="190" x2="105" y2="165" stroke="rgba(96,165,250,0.45)" stroke-width="1" />
+        <circle cx="105" cy="165" r="3.5" fill="#60a5fa" />
+        <rect class="anchor-handle" x="136" y="186" width="8" height="8" rx="1.5" fill="#151522" stroke="#a78bfa" stroke-width="1.5" />
+        <rect class="anchor-handle" x="256" y="316" width="8" height="8" rx="1.5" fill="#151522" stroke="#60a5fa" stroke-width="1.5" />
+        <circle class="bezier-cursor" cx="395" cy="215" r="5" fill="#a78bfa" />
+
+        <defs>
+            <linearGradient id="designGrad" x1="40" y1="275" x2="395" y2="215" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a78bfa" />
+                <stop offset="1" stop-color="#60a5fa" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-tag">
+                <span class="tag-pulse"></span> MY PORTFOLIO
+            </span>
+            <h2>Featured <span class="gradient-text-inline">Projects.</span></h2>
+            <p>
+                Some of my practical work in AI, software development,
+                quality assurance and website management.
+            </p>
+        </div>
+
+        <!-- Project Filters with Sliding Pill -->
+        <div class="project-filters reveal" id="project-filters">
+            <div class="filter-glider" id="filter-glider" aria-hidden="true"></div>
+
+            <button class="filter-btn active" data-filter="all">
+                All Projects <span class="filter-count">04</span>
+            </button>
+
+            <button class="filter-btn" data-filter="ai">
+                AI &amp; ML
+            </button>
+
+            <button class="filter-btn" data-filter="development">
+                Development
+            </button>
+
+            <button class="filter-btn" data-filter="qa">
+                QA Testing
+            </button>
+
+            <button class="filter-btn" data-filter="web">
+                Web &amp; SEO
+            </button>
+        </div>
+
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid">
+
+
+            <!-- PROJECT 1 -->
+            <article class="project-card reveal-stagger"
+                     style="--proj-delay: 0.05s;"
+                     data-category="development ai">
+
+                <div class="project-visual visual-one">
+                    <div class="visual-grid-overlay"></div>
+
+                    <div class="visual-top-bar">
+                        <div class="visual-icon">{"</>"}</div>
+                        <span class="blueprint-badge">ARCH // TS-01</span>
+                    </div>
+
+                    <span class="visual-label">01 / AI DEVELOPMENT</span>
+
+                    <div class="code-preview">
+                        <div class="window-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <code>
+                            <span class="kw">const</span> evaluator = <span class="kw">new</span> Evaluator();<br>
+                            <span class="fn">evaluator.check</span>(response);<span class="term-cursor">▋</span>
+                        </code>
+                    </div>
+                </div>
+
+                <div class="project-info">
+                    <div class="project-top">
+                        <span class="project-category">AI DEVELOPMENT</span>
+                        <span class="project-number">01</span>
+                    </div>
+
+                    <h3>AI Output Evaluator</h3>
+
+                    <p>
+                        A TypeScript-based tool that evaluates
+                        AI-generated responses using rule-based
+                        quality checks and automated tests.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>TypeScript</span>
+                        <span>Node.js</span>
+                        <span>Testing</span>
+                    </div>
+
+                    <a class="project-link"
+                       href="https://github.com/RwittikaChowdhury/ai-output-evaluator"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View on GitHub <span class="link-arrow">↗</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 2 -->
+            <article class="project-card reveal-stagger"
+                     style="--proj-delay: 0.14s;"
+                     data-category="ai">
+
+                <div class="project-visual visual-two">
+                    <div class="visual-grid-overlay"></div>
+
+                    <div class="visual-top-bar">
+                        <div class="visual-icon">✦</div>
+                        <span class="blueprint-badge">METRICS // FAIR</span>
+                    </div>
+
+                    <span class="visual-label">02 / RESPONSIBLE AI</span>
+
+                    <div class="visual-chart">
+                        <div class="chart-bar bar-a" style="--bar-delay: 0.1s;"></div>
+                        <div class="chart-bar bar-b" style="--bar-delay: 0.25s;"></div>
+                        <div class="chart-bar bar-c" style="--bar-delay: 0.4s;"></div>
+                        <div class="chart-bar bar-d" style="--bar-delay: 0.55s;"></div>
+                    </div>
+                </div>
+
+                <div class="project-info">
+                    <div class="project-top">
+                        <span class="project-category">AI &amp; FAIRNESS</span>
+                        <span class="project-number">02</span>
+                    </div>
+
+                    <h3>AI Governance Portfolio</h3>
+
+                    <p>
+                        An AI governance portfolio featuring a hiring
+                        fairness analysis using Fairlearn and an
+                        LLM bias evaluation project.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Fairlearn</span>
+                        <span>Jupyter</span>
+                        <span>AI Fairness</span>
+                    </div>
+
+                    <a class="project-link"
+                       href="https://github.com/RwittikaChowdhury/ai-governance-portfolio"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View on GitHub <span class="link-arrow">↗</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 3 -->
+            <article class="project-card reveal-stagger"
+                     style="--proj-delay: 0.23s;"
+                     data-category="qa">
+
+                <div class="project-visual visual-three">
+                    <div class="visual-grid-overlay"></div>
+
+                    <div class="visual-top-bar">
+                        <div class="visual-icon">✓</div>
+                        <span class="blueprint-badge">SUITE // PASS</span>
+                    </div>
+
+                    <span class="visual-label">03 / QUALITY ENGINEERING</span>
+
+                    <div class="testing-preview">
+                        <div class="qa-row" style="--row-delay: 0.1s;"><span class="qa-check">✓</span> Test execution</div>
+                        <div class="qa-row" style="--row-delay: 0.3s;"><span class="qa-check">✓</span> Quality checks</div>
+                        <div class="qa-row" style="--row-delay: 0.5s;"><span class="qa-check">✓</span> Bug verification</div>
+                    </div>
+                </div>
+
+                <div class="project-info">
+                    <div class="project-top">
+                        <span class="project-category">QA TESTING</span>
+                        <span class="project-number">03</span>
+                    </div>
+
+                    <h3>AI QA Testing Project</h3>
+
+                    <p>
+                        A manual and automated QA testing project
+                        focused on testing AI-powered web applications
+                        and improving software quality.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>Manual Testing</span>
+                        <span>Automation</span>
+                        <span>Test Cases</span>
+                    </div>
+
+                    <a class="project-link"
+                       href="https://github.com/RwittikaChowdhury/ai-qa-testing-project"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View on GitHub <span class="link-arrow">↗</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 4 -->
+            <article class="project-card reveal-stagger"
+                     style="--proj-delay: 0.32s;"
+                     data-category="web">
+
+                <div class="project-visual visual-four">
+                    <div class="visual-grid-overlay"></div>
+
+                    <div class="visual-top-bar">
+                        <div class="visual-icon">⌘</div>
+                        <span class="blueprint-badge">UX // SEO-98</span>
+                    </div>
+
+                    <span class="visual-label">04 / WEB MANAGEMENT</span>
+
+                    <div class="website-preview">
+                        <div class="preview-header"></div>
+                        <div class="preview-content"></div>
+                        <div class="preview-content short"></div>
+                        <div class="preview-button"></div>
+                        <div class="design-cursor-badge">UI</div>
+                    </div>
+                </div>
+
+                <div class="project-info">
+                    <div class="project-top">
+                        <span class="project-category">WEB &amp; SEO</span>
+                        <span class="project-number">04</span>
+                    </div>
+
+                    <h3>Website Management &amp; SEO</h3>
+
+                    <p>
+                        Practical website work involving WordPress,
+                        page layout improvements, blog optimization,
+                        internal linking and on-page SEO.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>WordPress</span>
+                        <span>SEO</span>
+                        <span>HTML</span>
+                        <span>Content Optimization</span>
+                    </div>
+
+                    <a class="project-link" href="#contact">
+                        Discuss My Work <span class="link-arrow">↗</span>
+                    </a>
+                </div>
+
+            </article>
+
+
+        </div>
+
+        <!-- GitHub CTA -->
+        <div class="github-cta reveal">
+            <div class="cta-design-grid" aria-hidden="true"></div>
+
+            <div>
+                <span class="section-tag">
+                    <span class="tag-pulse"></span> OPEN SOURCE &amp; CODE
+                </span>
+                <h3>Want to explore more?</h3>
+                <p>Visit my GitHub profile to explore my repositories.</p>
+            </div>
+
+            <a href="https://github.com/RwittikaChowdhury"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="primary-btn magnetic">
+                Explore GitHub <span>↗</span>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+        <!-- CONTACT SECTION -->
+
+<section id="contact" class="contact-section section-padding">
+
+    <!-- Creative Signal & Connection Waves SVG -->
+    <svg class="contact-signal-svg" viewBox="0 0 460 420" fill="none" aria-hidden="true">
+        <circle class="signal-ring ring-1" cx="230" cy="210" r="65" stroke="rgba(167,139,250,0.28)" stroke-width="1.2" />
+        <circle class="signal-ring ring-2" cx="230" cy="210" r="115" stroke="rgba(96,165,250,0.2)" stroke-width="1" stroke-dasharray="4 6" />
+        <circle class="signal-ring ring-3" cx="230" cy="210" r="165" stroke="rgba(192,132,252,0.14)" stroke-width="1" />
+
+        <!-- Orbiting Message Nodes -->
+        <g class="signal-orbit-a">
+            <circle cx="295" cy="210" r="5" fill="#a78bfa" />
+            <circle cx="295" cy="210" r="10" fill="rgba(167,139,250,0.18)" />
+        </g>
+        <g class="signal-orbit-b">
+            <circle cx="115" cy="210" r="4.5" fill="#60a5fa" />
+            <circle cx="115" cy="210" r="9" fill="rgba(96,165,250,0.18)" />
+        </g>
+
+        <!-- Center Beacon -->
+        <circle cx="230" cy="210" r="16" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" stroke-width="1.5" />
+        <circle cx="230" cy="210" r="5.5" fill="#4ade80" />
+    </svg>
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="section-tag">
+                <span class="tag-pulse"></span> GET IN TOUCH
+            </span>
+            <h2>Let's Build Something <span class="gradient-text-inline">Great.</span></h2>
+            <p>
+                Have a project, an opportunity or an interesting idea?
+                I'd love to hear from you.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <!-- Contact Information -->
+
+            <div class="contact-info reveal">
+
+                <div class="signal-badge">
+                    <span class="signal-dot"></span>
+                    <span>SIGNAL CHANNEL // OPEN</span>
+                </div>
+
+                <h3>Let's start a conversation.</h3>
+
+                <p>
+                    I'm open to software development opportunities,
+                    AI and QA-related work, website projects and
+                    freelance collaborations.
+                </p>
+
+                <a href="mailto:chowdhuryrwittika@gmail.com"
+                   class="contact-card reveal-stagger"
+                   style="--contact-delay: 0.08s;">
+                    <div class="card-spotlight"></div>
+
+                    <div class="contact-icon">✉</div>
+
+                    <div>
+                        <span>Email Me</span>
+                        <h4>chowdhuryrwittika@gmail.com</h4>
+                    </div>
+
+                    <span class="contact-arrow">↗</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/rwittika-chowdhury-473723240/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-card reveal-stagger"
+                   style="--contact-delay: 0.16s;">
+                    <div class="card-spotlight"></div>
+
+                    <div class="contact-icon">in</div>
+
+                    <div>
+                        <span>Connect Professionally</span>
+                        <h4>LinkedIn Profile</h4>
+                    </div>
+
+                    <span class="contact-arrow">↗</span>
+                </a>
+
+                <a href="https://github.com/RwittikaChowdhury"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-card reveal-stagger"
+                   style="--contact-delay: 0.24s;">
+                    <div class="card-spotlight"></div>
+
+                    <div class="contact-icon">⌘</div>
+
+                    <div>
+                        <span>Explore My Code</span>
+                        <h4>GitHub Profile</h4>
+                    </div>
+
+                    <span class="contact-arrow">↗</span>
+                </a>
+
+                <div class="collaboration-box reveal-stagger" style="--contact-delay: 0.32s;">
+
+                    <span class="status-dot"></span>
+
+                    <div>
+                        <h4>Open to opportunities</h4>
+                        <p>
+                            Interested in meaningful projects,
+                            professional connections and collaboration.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contact Form -->
+
+            <div class="contact-form-wrapper reveal">
+                <div class="form-top-accent" aria-hidden="true"></div>
+
+                <div class="form-header-row">
+                    <div>
+                        <h3>Send Me a Message</h3>
+                        <p>Fill in the details below to get in touch.</p>
+                    </div>
+                    <span class="char-counter" id="message-counter">0 chars</span>
+                </div>
+
+                <form id="contact-form">
+
+                    <div class="form-group">
+
+                        <label for="contact-name">Your Name</label>
+
+                        <input
+                            type="text"
+                            id="contact-name"
+                            name="name"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="contact-email">Your Email</label>
+
+                        <input
+                            type="email"
+                            id="contact-email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="contact-subject">Subject</label>
+
+                        <input
+                            type="text"
+                            id="contact-subject"
+                            name="subject"
+                            placeholder="What would you like to discuss?"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="contact-message">Your Message</label>
+
+                        <textarea
+                            id="contact-message"
+                            name="message"
+                            rows="5"
+                            placeholder="Write your message here..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <button type="submit" class="submit-btn magnetic">
+                        Prepare Email <span class="btn-arrow">↗</span>
+                    </button>
+
+                    <p class="form-note">
+                        This form opens your email application
+                        with your message ready to send.
+                    </p>
+
+                    <p id="form-status" role="status"
+                       aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROFESSIONAL FOOTER -->
+
+<footer class="site-footer" id="footer">
+    <!-- Ambient Horizon Glow & Animated Wave Line -->
+    <div class="footer-horizon-glow" aria-hidden="true"></div>
+    <svg class="footer-wave-svg" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wave-line-primary"
+              d="M0 64 C 240 18, 480 110, 720 64 C 960 18, 1200 110, 1440 64"
+              stroke="url(#footerWaveGrad)"
+              stroke-width="1.5"
+              stroke-dasharray="8 8" />
+        <path class="wave-line-secondary"
+              d="M0 78 C 300 118, 600 22, 900 74 C 1140 110, 1300 45, 1440 72"
+              stroke="rgba(96, 165, 250, 0.22)"
+              stroke-width="1" />
+        <defs>
+            <linearGradient id="footerWaveGrad" x1="0" y1="64" x2="1440" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a78bfa" stop-opacity="0.1" />
+                <stop offset="0.5" stop-color="#a78bfa" stop-opacity="0.65" />
+                <stop offset="1" stop-color="#60a5fa" stop-opacity="0.1" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand reveal-footer" style="--footer-delay: 0.05s;">
+
+                <a href="#home" class="logo footer-logo rw-ribbon-logo" aria-label="Rwittika Chowdhury Home">
+    <svg class="rw-ribbon-svg" width="54" height="40" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+        <defs>
+            <linearGradient id="rwRibbonGradFooter" x1="10" y1="10" x2="110" y2="74" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f5f3ff" />
+                <stop offset="45%" stop-color="#c4b5fd" />
+                <stop offset="100%" stop-color="#60a5fa" />
+            </linearGradient>
+            <filter id="rwEmbossedFooter" x="-15%" y="-15%" width="135%" height="135%">
+                <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#05050a" flood-opacity="0.75" />
+                <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#a78bfa" flood-opacity="0.22" />
+            </filter>
+        </defs>
+
+        <g class="rw-emboss-group" filter="url(#rwEmbossedFooter)">
+            <path class="rw-path r-arch"
+                  d="M16 34 C16 14, 44 8, 56 22 C44 16, 26 20, 26 36 L26 68 C26 73, 21 76, 15 76 C22 72, 22 66, 22 58 L22 36"
+                  stroke="url(#rwRibbonGradFooter)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path class="rw-path r-loop"
+                  d="M32 42 C32 27, 45 22, 48 22 C41 29, 39 38, 39 46 L39 68"
+                  stroke="url(#rwRibbonGradFooter)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path class="rw-path r-leg"
+                  d="M14 54 C24 44, 42 44, 56 34 C48 44, 46 47, 56 54 C65 61, 73 68, 82 72 C67 70, 56 60, 46 50"
+                  stroke="url(#rwRibbonGradFooter)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path class="rw-path w-outer"
+                  d="M54 36 C60 16, 82 10, 96 20 C84 16, 68 22, 62 42 L68 64 L75 40 L82 64 L91 26 C95 16, 108 16, 111 26 C113 33, 106 37, 101 34"
+                  stroke="url(#rwRibbonGradFooter)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path class="rw-path w-inner"
+                  d="M66 44 L73 68 L80 46"
+                  stroke="#f5f3ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path class="rw-path w-base"
+                  d="M61 52 C68 66, 82 74, 98 72 C107 71, 112 64, 108 58 C105 54, 99 56, 98 61"
+                  stroke="url(#rwRibbonGradFooter)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <circle class="rw-accent-dot" cx="104" cy="63" r="3.5" fill="#f43f5e" />
+    </svg>
+</a>
+
+                <p>
+                    Software Developer | AI &amp; QA Enthusiast.
+                    Building meaningful digital experiences
+                    through technology and creativity.
+                </p>
+
+                <div class="footer-status-pill">
+                    <span class="footer-pulse-dot"></span>
+                    <span>CRAFTED WITH PASSION &amp; PRECISION</span>
+                </div>
+
+            </div>
+
+            <div class="footer-navigation reveal-footer" style="--footer-delay: 0.15s;">
+
+                <h4>Quick Links</h4>
+
+                <a href="#home"><span class="link-dash"></span>Home</a>
+                <a href="#about"><span class="link-dash"></span>About</a>
+                <a href="#experience"><span class="link-dash"></span>Experience</a>
+                <a href="#skills"><span class="link-dash"></span>Skills</a>
+                <a href="#projects"><span class="link-dash"></span>Projects</a>
+                <a href="#contact"><span class="link-dash"></span>Contact</a>
+
+            </div>
+
+            <div class="footer-social reveal-footer" style="--footer-delay: 0.25s;">
+
+                <h4>Find Me Online</h4>
+
+                <a href="https://github.com/RwittikaChowdhury"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="footer-ext-link">
+                    <span>GitHub</span>
+                    <span class="footer-arrow">↗</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/rwittika-chowdhury-473723240/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="footer-ext-link">
+                    <span>LinkedIn</span>
+                    <span class="footer-arrow">↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom reveal-footer" style="--footer-delay: 0.32s;">
+
+            <p>
+                © <span id="current-year">2026</span>
+                Rwittika Chowdhury. All rights reserved.
+            </p>
+
+            <a href="#home" class="back-to-top" id="back-to-top" aria-label="Back to top">
+                <span>Back to Top</span>
+                <span class="top-arrow">↑</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+    </main>
+
+  
+</body>
+</html>
